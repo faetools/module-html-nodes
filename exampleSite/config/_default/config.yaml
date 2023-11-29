@@ -1,0 +1,6 @@
+title: Example HTML Nodes Site
+module:
+  imports:
+    - path: github.com/faetools/module-html-nodes
+build:
+  writeStats: true
