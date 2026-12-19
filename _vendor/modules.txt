@@ -1,1 +1,1 @@
-# github.com/faetools/module-helpers v0.0.0-20261218170538-d13ae059e9fc
+# github.com/faetools/module-helpers v0.0.0-20261219050356-1b628ef66ad0
