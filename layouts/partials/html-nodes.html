@@ -1,4 +1,19 @@
-{{/* Initialize the nodes. */}}
+{{/*
+html-nodes returns the HTML it is given, a string or template.HTML, parsed
+into a tree of nodes, with its newlines and tabs dropped. Each node is a
+map. That of an element has Tag, its name, TagStart and TagEnd, its start
+and end tags, SelfClosing, whether it has no end tag, Data, its text where
+it holds no other element, and Children, its child nodes in order. That of
+text has Data and empty Children alone.
+
+It starts with one node of all the HTML, made by html-node/raw:
+html-node/branches makes the nodes of the elements that hold no other
+element, html-node/wrap those of the elements around them, and
+html-node/clean warns of any node left raw and gives each node Children.
+
+.       any
+returns []map[string]any
+*/}}
 {{ $nodes := . | replaceRE `[\n\t]+` `` | partial "html-node/raw" | slice }}
 
 {{/* Create branch nodes */}}
