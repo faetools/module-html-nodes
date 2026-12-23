@@ -1,0 +1,170 @@
+<!-- raw HTML omitted -->
+<h1>Reference</h1>
+<p>The partials, shortcodes and render hooks of <code>github.com/faetools/module-html-nodes</code>, as their contracts document them.</p>
+<h2>Partials</h2>
+<ul>
+<li><a href="#html-nodebranches">html-node/branches</a> returns the nodes it is given with their branch nodes made: it splits each node without TagStart around an element in its Data that holds no other element (br, hr, img, input and source need no end tag).</li>
+<li><a href="#html-nodeclean">html-node/clean</a> returns the nodes it is given, and their children in turn, each with Children, empty where it had none; given nothing, as for the children of a text node, it returns an empty slice.</li>
+<li><a href="#html-nodenew">html-node/new</a> returns the node of an element named Tag: a map of Tag; TagStart, its start tag, Tag with AttrRaw, the attributes as written, leading space included; TagEnd, its end tag, empty where SelfClosing; Data, the text inside it, empty by default; Children, its child nodes, none by default; and SelfClosing, false by default.</li>
+<li><a href="#html-noderaw">html-node/raw</a> returns a node of text: a map whose Data is the HTML it is given, marked Raw where that holds tags, for html-node/branches and html-node/wrap to parse.</li>
+<li><a href="#html-noderender">html-node/render</a> renders a node, as html-nodes makes them, with its children: TagStart, Data, each of Children in turn, then TagEnd.</li>
+<li><a href="#html-nodetags">html-node/tags</a> returns the names of the tags in the HTML it is given, start and end tags alike, each name once.</li>
+<li><a href="#html-nodewrap">html-node/wrap</a> returns the nodes it is given with their parent nodes made: where a node marked Raw ends with the start tag of an element, and the next node marked Raw, after one or more other nodes, starts with its end tag, html-node/new makes the element a node whose children are the nodes between them, with nodes of any text after the start tag and before the end tag.</li>
+<li><a href="#html-nodes">html-nodes</a> returns the HTML it is given, a string or template.HTML, parsed into a tree of nodes.</li>
+<li><a href="#inner-nodes">inner-nodes</a> returns Inner, the inner content of a shortcode on Page, rendered by nested-inner, trimmed and parsed into nodes by html-nodes.</li>
+</ul>
+<h3>html-node/branches</h3>
+<p>html-node/branches returns the nodes it is given with their branch nodes
+made: it splits each node without TagStart around an element in its Data
+that holds no other element (br, hr, img, input and source need no end
+tag). html-node/new makes the element a node, between nodes of the text
+before it and of the text after it, each split in turn. Nodes it cannot
+split it keeps as they are, and it drops those with neither TagStart nor
+Data.</p>
+<p>Takes <code>[]map[string]any</code> as its dot.</p>
+<p>Returns <code>[]map[string]any</code>.</p>
+<p>Defined in <a href="../layouts/partials/html-node/branches.html"><code>layouts/partials/html-node/branches.html</code></a>.</p>
+<h3>html-node/clean</h3>
+<p>html-node/clean returns the nodes it is given, and their children in turn,
+each with Children, empty where it had none; given nothing, as for the
+children of a text node, it returns an empty slice. It warns of each node
+still marked Raw, which html-node/branches and html-node/wrap could not
+parse, and makes its Data a dump of the node.</p>
+<p>Takes <code>[]map[string]any</code> as its dot, or nothing.</p>
+<p>Returns <code>[]map[string]any</code>.</p>
+<p>Defined in <a href="../layouts/partials/html-node/clean.html"><code>layouts/partials/html-node/clean.html</code></a>.</p>
+<h3>html-node/new</h3>
+<p>html-node/new returns the node of an element named Tag: a map of Tag;
+TagStart, its start tag, Tag with AttrRaw, the attributes as written,
+leading space included; TagEnd, its end tag, empty where SelfClosing; Data,
+the text inside it, empty by default; Children, its child nodes, none by
+default; and SelfClosing, false by default.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tag</code></td>
+<td><code>string</code></td>
+</tr>
+<tr>
+<td><code>AttrRaw</code></td>
+<td><code>string</code></td>
+</tr>
+<tr>
+<td><code>Data</code></td>
+<td><code>string</code>, optional</td>
+</tr>
+<tr>
+<td><code>Children</code></td>
+<td><code>[]map[string]any</code>, optional</td>
+</tr>
+<tr>
+<td><code>SelfClosing</code></td>
+<td><code>bool</code>, optional</td>
+</tr>
+</tbody>
+</table>
+<p>Returns <code>map[string]any</code>.</p>
+<p>Defined in <a href="../layouts/partials/html-node/new.html"><code>layouts/partials/html-node/new.html</code></a>.</p>
+<h3>html-node/raw</h3>
+<p>html-node/raw returns a node of text: a map whose Data is the HTML it is
+given, marked Raw where that holds tags, for html-node/branches and
+html-node/wrap to parse.</p>
+<p>Takes <code>string</code> as its dot.</p>
+<p>Returns <code>map[string]any</code>.</p>
+<p>Defined in <a href="../layouts/partials/html-node/raw.html"><code>layouts/partials/html-node/raw.html</code></a>.</p>
+<h3>html-node/render</h3>
+<p>html-node/render renders a node, as html-nodes makes them, with its
+children: TagStart, Data, each of Children in turn, then TagEnd. Given Data
+and Children alone, it renders the content of an element without its tags.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TagStart</code></td>
+<td><code>template.HTML</code>, optional</td>
+</tr>
+<tr>
+<td><code>Data</code></td>
+<td><code>template.HTML</code>, optional</td>
+</tr>
+<tr>
+<td><code>Children</code></td>
+<td><code>[]map[string]any</code>, optional</td>
+</tr>
+<tr>
+<td><code>TagEnd</code></td>
+<td><code>template.HTML</code>, optional</td>
+</tr>
+</tbody>
+</table>
+<p>Defined in <a href="../layouts/partials/html-node/render.html"><code>layouts/partials/html-node/render.html</code></a>.</p>
+<h3>html-node/tags</h3>
+<p>html-node/tags returns the names of the tags in the HTML it is given, start
+and end tags alike, each name once.</p>
+<p>Takes <code>template.HTML</code> as its dot.</p>
+<p>Returns <code>[]string</code>.</p>
+<p>Defined in <a href="../layouts/partials/html-node/tags.html"><code>layouts/partials/html-node/tags.html</code></a>.</p>
+<h3>html-node/wrap</h3>
+<p>html-node/wrap returns the nodes it is given with their parent nodes made:
+where a node marked Raw ends with the start tag of an element, and the next
+node marked Raw, after one or more other nodes, starts with its end tag,
+html-node/new makes the element a node whose children are the nodes
+between them, with nodes of any text after the start tag and before the
+end tag. The text before the start tag and after the end tag it keeps in
+nodes of their own. It repeats until it finds no more such elements.</p>
+<p>Takes <code>[]map[string]any</code> as its dot.</p>
+<p>Returns <code>[]map[string]any</code>.</p>
+<p>Defined in <a href="../layouts/partials/html-node/wrap.html"><code>layouts/partials/html-node/wrap.html</code></a>.</p>
+<h3>html-nodes</h3>
+<p>html-nodes returns the HTML it is given, a string or template.HTML, parsed
+into a tree of nodes. Each node is a map. That of an element has Tag, its
+name, TagStart and TagEnd, its start and end tags, SelfClosing, whether it
+has no end tag, Data, its text where it holds no other element, and
+Children, its child nodes in order. That of text has Data and empty
+Children alone.</p>
+<p>It first makes each run of newlines and tabs one space where it separates
+two characters that are not whitespace, unless the one before it is &gt; or
+the one after it is &lt;, and drops the others, so that it adds no text of
+whitespace alone between elements. The text of a pre element is no
+exception: it loses its line breaks.</p>
+<p>It starts with one node of all the HTML, made by html-node/raw:
+html-node/branches makes the nodes of the elements that hold no other
+element, html-node/wrap those of the elements around them, and
+html-node/clean warns of any node left raw and gives each node Children.</p>
+<p>Takes <code>any</code> as its dot.</p>
+<p>Returns <code>[]map[string]any</code>.</p>
+<p>Defined in <a href="../layouts/partials/html-nodes.html"><code>layouts/partials/html-nodes.html</code></a>.</p>
+<h3>inner-nodes</h3>
+<p>inner-nodes returns Inner, the inner content of a shortcode on Page,
+rendered by nested-inner, trimmed and parsed into nodes by html-nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Page</code></td>
+<td><code>page.Page</code></td>
+</tr>
+<tr>
+<td><code>Inner</code></td>
+<td><code>template.HTML</code></td>
+</tr>
+</tbody>
+</table>
+<p>Returns <code>[]map[string]any</code>.</p>
+<p>Defined in <a href="../layouts/partials/inner-nodes.html"><code>layouts/partials/inner-nodes.html</code></a>.</p>
