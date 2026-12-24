@@ -5,6 +5,6 @@ go 1.23.2
 replace github.com/faetools/module-html-nodes => ../
 
 require (
-	github.com/faetools/module-helpers v0.0.0-20261224125749-1405a4c1dc96 // indirect
+	github.com/faetools/module-helpers v0.0.0-20261224170355-55c9963e0111 // indirect
 	github.com/faetools/module-html-nodes v0.0.0-20231129104059-852020bfa367 // indirect
 )
