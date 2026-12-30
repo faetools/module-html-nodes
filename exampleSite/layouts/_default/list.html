@@ -32,7 +32,10 @@
 				{{- end }}
 			</ul>
 		{{- end }}
-		{{ .Content }}
+		{{/* Parsed into nodes and rendered back, the content stays the same */}}
+		{{ range partial "html-nodes" .Content }}
+			{{ partial "html-node/render" . }}
+		{{ end }}
 	</article>
 {{ end }}
 {{ end }}

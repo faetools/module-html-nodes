@@ -1,0 +1,11 @@
+{{- /*
+outline lists the elements at the top of its inner content, each with its
+text and the number of its children.
+
+inner template.HTML
+*/ -}}
+<ol>
+	{{ range partial "inner-nodes" (dict "Inner" .Inner "Page" .Page) }}
+		<li>{{ .Tag }}: {{ .Data | default "no text of its own" }}, {{ len .Children }} children</li>
+	{{ end }}
+</ol>

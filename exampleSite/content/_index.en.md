@@ -35,3 +35,19 @@ End.
 Some text with a shortcode.
 
 {{< myshortcode >}}
+
+---
+
+The elements of what is between the tags of a shortcode:
+
+{{< outline >}}
+
+A paragraph.
+
+A paragraph with **bold** text and a\
+line break.
+
+- a list
+- with a [link](https://gohugo.io/) in it
+
+{{< /outline >}}

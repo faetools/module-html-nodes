@@ -3,6 +3,43 @@
 
 [![Template Reference](https://img.shields.io/badge/reference-templates-blue)](docs/reference.md) ![Template Coverage](https://img.shields.io/badge/template_coverage-0%25-red)
 
+<h3 align="center">HTML as a tree of nodes in Hugo templates</h3>
+
+A Hugo module for those who write partials and shortcodes. Hugo hands templates the content of a page as one piece of HTML. This module takes it apart into its elements, so that a template can go through them, change them, and render them again. That is how [module-multilang](https://github.com/faetools/module-multilang) puts a page and its translation next to each other, paragraph by paragraph.
+
+## Usage
+
+Import the module in the configuration of the site or module:
+
+```yaml
+module:
+  imports:
+    - path: github.com/faetools/module-html-nodes
+```
+
+`html-nodes` parses HTML, and `html-node/render` renders a node with everything in it. This leaves out the headings of a page:
+
+```go-html-template
+{{ range partial "html-nodes" .Content }}
+	{{ if not (in (slice "h1" "h2" "h3") .Tag) }}
+		{{ partial "html-node/render" . }}
+	{{ end }}
+{{ end }}
+```
+
+In a shortcode, `inner-nodes` renders what is between its tags and parses it:
+
+```go-html-template
+{{ range partial "inner-nodes" (dict "Inner" .Inner "Page" .Page) }}
+	…
+{{ end }}
+```
+
+Each node is a map with `Tag`, `TagStart`, `TagEnd`, `Data` (its text) and `Children`, as the [reference](docs/reference.md#html-nodes) says.
+
+It is made for the HTML that Markdown becomes, not for any HTML. It warns of what it cannot parse, such as comments, SVG images and scripts with a `<` in them, and code loses its line breaks.
+
 ## Additional Information
 
 - [**Template Reference**](docs/reference.md): the partials, shortcodes and render hooks, as their contracts document them.
+- [**Roadmap**](docs/roadmap.md): what is planned and not yet done.
